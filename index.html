@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bean &amp; Brew — Coffee House</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">&#9749;</span>
+      <h1>Bean &amp; Brew</h1>
+    </div>
+    <nav id="nav" class="hidden">
+      <button data-view="menu" class="nav-btn active">Menu</button>
+      <button data-view="cart" class="nav-btn">
+        Cart <span id="cart-count" class="badge">0</span>
+      </button>
+      <button data-view="loyalty" class="nav-btn">Rewards</button>
+      <span class="user-chip">
+        <span id="user-name">guest</span>
+        <button id="logout-btn" class="link-btn">Log out</button>
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <!-- AUTH VIEW -->
+    <section id="auth-view" class="view">
+      <div class="auth-card">
+        <h2 id="auth-title">Welcome back</h2>
+        <p id="auth-subtitle" class="muted">Sign in to order and earn rewards.</p>
+        <form id="auth-form">
+          <label>
+            Name
+            <input type="text" id="auth-name" autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input type="email" id="auth-email" required autocomplete="email" />
+          </label>
+          <label>
+            Password
+            <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" />
+          </label>
+          <p id="auth-error" class="error hidden"></p>
+          <button type="submit" id="auth-submit" class="btn primary">Log in</button>
+        </form>
+        <p class="toggle-auth">
+          <span id="auth-toggle-text">New here?</span>
+          <button type="button" id="auth-toggle" class="link-btn">Create an account</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- MENU VIEW -->
+    <section id="menu-view" class="view hidden">
+      <h2>Today&apos;s Menu</h2>
+      <div id="menu-grid" class="grid"></div>
+    </section>
+
+    <!-- CART VIEW -->
+    <section id="cart-view" class="view hidden">
+      <h2>Your Cart</h2>
+      <div id="cart-items"></div>
+      <div id="cart-summary" class="hidden">
+        <div class="row"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+        <div class="row"><span>Tax (8%)</span><span id="cart-tax">$0.00</span></div>
+        <div class="row total"><span>Total</span><span id="cart-total">$0.00</span></div>
+        <button id="checkout-btn" class="btn primary">Checkout</button>
+      </div>
+      <p id="cart-empty" class="muted">Your cart is empty. Browse the menu to add a drink.</p>
+    </section>
+
+    <!-- LOYALTY VIEW -->
+    <section id="loyalty-view" class="view hidden">
+      <h2>Bean &amp; Brew Rewards</h2>
+      <p class="muted">Buy 10 coffees, get the next one free.</p>
+      <div id="punch-card" class="punch-card"></div>
+      <p id="rewards-msg" class="muted"></p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
